@@ -14,18 +14,18 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="mn_MN">
 <meta property="og:url" content="https://orgil-academy.com/">
-<meta property="og:image" content="https://orgil-academy.com/assets/share.f1ae2e9376.jpg">
+<meta property="og:image" content="https://orgil-academy.com/assets/share.974ccba46b.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#24327A">
 <link rel="icon" href="/assets/favicon.1296966391.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.d7eeff0dfa.png">
-<link rel="preload" href="/assets/nunito.005d32f926.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/nunito-sans.d7be358bde.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/webp" href="/assets/night-1920.89cf469cf2.webp" imagesrcset="/assets/night-1280.1fb56ac60e.webp 1280w, /assets/night-1920.89cf469cf2.webp 1920w" imagesizes="100vw" media="(min-width: 760px)"><link rel="preload" as="image" type="image/webp" href="/assets/night-tall.266f2edb92.webp" media="(max-width: 759px)">
-<link rel="stylesheet" href="/assets/site.d28ad25f73.css">
-<script src="/assets/home.66c4a81183.js" defer></script>
+<link rel="preload" href="/assets/geologica.e540079c0c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/nunito-sans.8e3ecf9fb0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="/assets/range.26379c9f95.webp" media="(min-aspect-ratio: 19/20)"><link rel="preload" as="image" type="image/webp" href="/assets/range-tall.218701644a.webp" media="(max-aspect-ratio: 19/20)">
+<link rel="stylesheet" href="/assets/site.0c96ecd9e7.css">
+<script src="/assets/range.6cf3877d6e.js" defer></script><script src="/assets/home.7e809f3197.js" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Агуулга руу очих</a>
@@ -40,205 +40,232 @@
 <a class="btn btn-small" href="/#grades">Асуулт бодох</a>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero" aria-labelledby="hero-title">
-<picture class="hero-scene">
-<source media="(max-width: 759px)" srcset="/assets/night-tall.266f2edb92.webp" width="860" height="1240" type="image/webp">
-<img src="/assets/night-1920.89cf469cf2.webp" srcset="/assets/night-1280.1fb56ac60e.webp 1280w, /assets/night-1920.89cf469cf2.webp 1920w" sizes="100vw" width="1920" height="1082" alt="" fetchpriority="high">
-</picture>
-<div class="hero-in">
-<div class="hero-text">
-<h1 id="hero-title"><span>1911 он.</span> <span>Шөнийн тал.</span> <span>Хичээл эхэллээ.</span></h1>
-<p class="lead">6-12 дугаар ангийн сурагч хөтөч дээрээ үнэгүй суралцана. 1 996&nbsp;сэдэв, 16 416&nbsp;дасгал, ЭЕШ-ийн бэлтгэл, AI багш.</p>
-<p class="act"><a class="btn" href="#grades">Нэг асуулт бодоод үз</a></p>
-<p class="small">Онлайн хичээл энд удахгүй нээгдэнэ.</p>
+<div class="world" aria-hidden="true">
+<picture><source media="(max-aspect-ratio: 19/20)" srcset="/assets/range-tall.218701644a.webp" width="860" height="1860" type="image/webp"><img src="/assets/range.26379c9f95.webp" width="1920" height="1080" alt="" fetchpriority="high"></picture>
+<canvas id="range"></canvas>
 </div>
-<figure class="film" id="film">
-<div class="film-frame">
-<video id="film-video" poster="/assets/film-g9.f9d0895a41.webp" data-src="/assets/film-g9.73e6f947f8.mp4" width="720" height="1280" preload="none" muted loop playsinline aria-label="9 дүгээр ангийн түүхийн хичээлийн нээлтийн кино, 1911 он. Хэлсэн үг бичвэрээр дэлгэц дээр гарна."></video>
+
+<section class="climb" id="grades" aria-labelledby="climb-title">
+<div class="intro">
+<h1 id="climb-title"><span>Долоон анги,</span> <span>долоон оргил</span></h1>
+<p class="lead" id="tally" role="status">Ангиа сонгоод нэг асуултад нь хариул. Зөв бол оргил дээр гал асна.</p>
+<p class="facts">2 187 сэдэв, 18 128 дасгал, ЭЕШ-ийн бэлтгэл, AI&nbsp;багш. Үнэгүй. Онлайн хичээл энд удахгүй нээгдэнэ.</p>
+
+</div>
+<fieldset class="peaks">
+<legend class="sr">Ангиа сонгох</legend>
+<input type="radio" name="grade" id="g6" value="6"><label for="g6">6<span class="sr">-р анги</span></label>
+<input type="radio" name="grade" id="g7" value="7"><label for="g7">7<span class="sr">-р анги</span></label>
+<input type="radio" name="grade" id="g8" value="8"><label for="g8">8<span class="sr">-р анги</span></label>
+<input type="radio" name="grade" id="g9" value="9"><label for="g9">9<span class="sr">-р анги</span></label>
+<input type="radio" name="grade" id="g10" value="10"><label for="g10">10<span class="sr">-р анги</span></label>
+<input type="radio" name="grade" id="g11" value="11"><label for="g11">11<span class="sr">-р анги</span></label>
+<input type="radio" name="grade" id="g12" value="12"><label for="g12">12<span class="sr">-р анги</span></label>
+</fieldset>
+<div class="panels">
+<div class="grade grade-6" data-grade="6">
+<div class="ask s-history">
+<p class="ask-from">6-р анги, Түүх</p>
+<h2 id="q6" tabindex="-1">Эртний хүмүүсийн хамгийн их эрж хайдаг чулуу аль нь вэ?</h2>
+<div class="opts short" role="group" aria-labelledby="q6"><button type="button" class="opt" data-ok="0">Шавар</button><button type="button" class="opt" data-ok="0">Элсэн чулуу</button><button type="button" class="opt" data-ok="0">Шохой</button><button type="button" class="opt" data-ok="1">Цахиур</button></div>
+<p class="why" role="status" data-why="Багаж хийх чулуу хатуу, амархан эмтэрч бутардаггүй байх ёстой: тийм чулуу бол цахиур."></p>
+<p class="ask-act"><button type="button" class="btn next" hidden></button> <button type="button" class="back">Бүх оргилыг харах</button></p>
+</div>
+<details class="has">
+<summary>6-р ангид 13 хичээл, 260 сэдэв</summary>
+<ul class="subjects"><li class="s-math">Математик <b>52</b></li><li class="s-mongolian">Монгол хэл <b>19</b></li><li class="s-literature">Уран зохиол <b>22</b></li><li class="s-english">Англи хэл <b>43</b></li><li class="s-science">Байгалийн ухаан <b>28</b></li><li class="s-history">Түүх <b>16</b></li><li class="s-informatics">Мэдээллийн технологи <b>18</b></li><li class="s-mongolian-script">Үндэсний бичиг <b>10</b></li><li class="s-civics">Иргэний ёс зүйн боловсрол <b>18</b></li><li class="s-health">Эрүүл мэнд <b>10</b></li><li class="s-design-tech">Дизайн технологи <b>8</b></li><li class="s-art">Дүрслэх урлаг <b>8</b></li><li class="s-music">Хөгжим <b>8</b></li></ul>
+</details>
+</div>
+<div class="grade grade-7" data-grade="7">
+<div class="ask s-biology">
+<p class="ask-from">7-р анги, Биологи</p>
+<h2 id="q7" tabindex="-1">Вирус хаана үржих вэ?</h2>
+<div class="opts" role="group" aria-labelledby="q7"><button type="button" class="opt" data-ok="1">Зөвхөн амьд эсийн дотор</button><button type="button" class="opt" data-ok="0">Цэвэр усанд</button><button type="button" class="opt" data-ok="0">Хоолны үлдэгдэлд</button><button type="button" class="opt" data-ok="0">Агаарт</button></div>
+<p class="why" role="status" data-why="Вирус эсийн бодис, эрхтэнцрийг ашиглаж олширно. Гадаа тэр талст мэт идэвхгүй байна."></p>
+<p class="ask-act"><button type="button" class="btn next" hidden></button> <button type="button" class="back">Бүх оргилыг харах</button></p>
+</div>
+<details class="has">
+<summary>7-р ангид 18 хичээл, 355 сэдэв</summary>
+<ul class="subjects"><li class="s-math">Математик <b>43</b></li><li class="s-mongolian">Монгол хэл <b>17</b></li><li class="s-literature">Уран зохиол <b>24</b></li><li class="s-english">Англи хэл <b>37</b></li><li class="s-physics">Физик <b>19</b></li><li class="s-chemistry">Хими <b>16</b></li><li class="s-biology">Биологи <b>28</b></li><li class="s-history">Түүх <b>22</b></li><li class="s-geography">Газарзүй <b>29</b></li><li class="s-social">Нийгэм судлал <b>22</b></li><li class="s-informatics">Мэдээллийн технологи <b>22</b></li><li class="s-russian">Орос хэл <b>10</b></li><li class="s-mongolian-script">Үндэсний бичиг <b>10</b></li><li class="s-civics">Иргэний ёс зүйн боловсрол <b>22</b></li><li class="s-design-tech">Дизайн технологи <b>8</b></li><li class="s-art">Дүрслэх урлаг <b>8</b></li><li class="s-music">Хөгжим <b>8</b></li><li class="s-pe">Биеийн тамир <b>10</b></li></ul>
+</details>
+</div>
+<div class="grade grade-8" data-grade="8">
+<div class="ask s-geography">
+<p class="ask-from">8-р анги, Газарзүй</p>
+<h2 id="q8" tabindex="-1">Дэлхийн хамгийн гүн нуур аль вэ?</h2>
+<div class="opts short" role="group" aria-labelledby="q8"><button type="button" class="opt" data-ok="0">Виктория</button><button type="button" class="opt" data-ok="0">Каспий</button><button type="button" class="opt" data-ok="0">Хөвсгөл</button><button type="button" class="opt" data-ok="1">Байгаль</button></div>
+<p class="why" role="status" data-why="Байгаль 1 642 м гүн. Каспий хамгийн том ч гүнээрээ Байгалиас хол дутна."></p>
+<p class="ask-act"><button type="button" class="btn next" hidden></button> <button type="button" class="back">Бүх оргилыг харах</button></p>
+</div>
+<details class="has">
+<summary>8-р ангид 19 хичээл, 373 сэдэв</summary>
+<ul class="subjects"><li class="s-math">Математик <b>51</b></li><li class="s-mongolian">Монгол хэл <b>16</b></li><li class="s-literature">Уран зохиол <b>25</b></li><li class="s-english">Англи хэл <b>39</b></li><li class="s-physics">Физик <b>21</b></li><li class="s-chemistry">Хими <b>15</b></li><li class="s-biology">Биологи <b>23</b></li><li class="s-history">Түүх <b>16</b></li><li class="s-geography">Газарзүй <b>30</b></li><li class="s-social">Нийгэм судлал <b>22</b></li><li class="s-informatics">Мэдээллийн технологи <b>26</b></li><li class="s-russian">Орос хэл <b>10</b></li><li class="s-mongolian-script">Үндэсний бичиг <b>17</b></li><li class="s-civics">Иргэний ёс зүйн боловсрол <b>18</b></li><li class="s-health">Эрүүл мэнд <b>10</b></li><li class="s-design-tech">Дизайн технологи <b>8</b></li><li class="s-art">Дүрслэх урлаг <b>8</b></li><li class="s-music">Хөгжим <b>8</b></li><li class="s-pe">Биеийн тамир <b>10</b></li></ul>
+</details>
+</div>
+<div class="grade grade-9" data-grade="9">
+<div class="ask s-history">
+<p class="ask-from">9-р анги, Түүх</p>
+<h2 id="q9" tabindex="-1">Монгол Улс тусгаар тогтнолоо хэдэн онд сэргээн тунхагласан бэ?</h2>
+<div class="opts short" role="group" aria-labelledby="q9"><button type="button" class="opt" data-ok="1">1911</button><button type="button" class="opt" data-ok="0">1921</button><button type="button" class="opt" data-ok="0">1915</button><button type="button" class="opt" data-ok="0">1924</button></div>
+<p class="why" role="status" data-why="1911 оны 12 сарын 29-нд тунхагласан. 1921 бол ардын хувьсгалын он."></p>
+<p class="ask-act"><button type="button" class="btn next" hidden></button> <button type="button" class="back">Бүх оргилыг харах</button></p>
+</div>
+<details class="has">
+<summary>9-р ангид 16 хичээл, 333 сэдэв</summary>
+<ul class="subjects"><li class="s-math">Математик <b>41</b></li><li class="s-mongolian">Монгол хэл <b>15</b></li><li class="s-literature">Уран зохиол <b>25</b></li><li class="s-english">Англи хэл <b>39</b></li><li class="s-physics">Физик <b>18</b></li><li class="s-chemistry">Хими <b>25</b></li><li class="s-biology">Биологи <b>27</b></li><li class="s-history">Түүх <b>18</b></li><li class="s-geography">Газарзүй <b>30</b></li><li class="s-social">Нийгэм судлал <b>22</b></li><li class="s-informatics">Мэдээллийн технологи <b>27</b></li><li class="s-russian">Орос хэл <b>10</b></li><li class="s-mongolian-script">Үндэсний бичиг <b>10</b></li><li class="s-civics">Иргэний ёс зүйн боловсрол <b>8</b></li><li class="s-health">Эрүүл мэнд <b>10</b></li><li class="s-design-tech">Дизайн технологи <b>8</b></li></ul>
+</details>
+</div>
+<div class="grade grade-10" data-grade="10">
+<div class="ask s-history">
+<p class="ask-from">10-р анги, Монголын түүх</p>
+<h2 id="q10" tabindex="-1">Чингис хаан аль бичгийг төрийн бичиг болгон зарласан бэ?</h2>
+<div class="opts" role="group" aria-labelledby="q10"><button type="button" class="opt" data-ok="0">Орхоны руни бичиг</button><button type="button" class="opt" data-ok="0">Согд бичиг</button><button type="button" class="opt" data-ok="1">Худам монгол бичиг</button><button type="button" class="opt" data-ok="0">Кирилл бичиг</button></div>
+<p class="why" role="status" data-why="Чингис хаан худам монгол бичгийг албан ёсоор төрийн бичиг болгон зарлав. Орхоны руни бичиг Түрэгийн үеийнх, согд бичгийг уйгурууд зээлдэн авсан."></p>
+<p class="ask-act"><button type="button" class="btn next" hidden></button> <button type="button" class="back">Бүх оргилыг харах</button></p>
+</div>
+<details class="has">
+<summary>10-р ангид 16 хичээл, 327 сэдэв</summary>
+<ul class="subjects"><li class="s-math">Математик <b>50</b></li><li class="s-mongolian">Монгол хэл <b>12</b></li><li class="s-literature">Уран зохиол <b>10</b></li><li class="s-english">Англи хэл <b>22</b></li><li class="s-physics">Физик <b>23</b></li><li class="s-chemistry">Хими <b>42</b></li><li class="s-biology">Биологи <b>34</b></li><li class="s-history">Монголын түүх <b>10</b></li><li class="s-geography">Газарзүй <b>20</b></li><li class="s-social">Нийгэм судлал <b>27</b></li><li class="s-informatics">Мэдээллийн технологи <b>31</b></li><li class="s-russian">Орос хэл <b>10</b></li><li class="s-mongolian-script">Үндэсний бичиг <b>10</b></li><li class="s-civics">Иргэний ёс зүйн боловсрол <b>8</b></li><li class="s-health">Эрүүл мэнд <b>10</b></li><li class="s-design-tech">Дизайн технологи <b>8</b></li></ul>
+</details>
+</div>
+<div class="grade grade-11" data-grade="11">
+<div class="ask s-chemistry">
+<p class="ask-from">11-р анги, Хими</p>
+<h2 id="q11" tabindex="-1">Катализатор юуг өөрчлөхгүй вэ?</h2>
+<div class="opts" role="group" aria-labelledby="q11"><button type="button" class="opt" data-ok="0">Идэвхжлийн энерги</button><button type="button" class="opt" data-ok="0">Урвалын хурд</button><button type="button" class="opt" data-ok="1">Урвалын ΔH</button><button type="button" class="opt" data-ok="0">Урвалын явагдах зам</button></div>
+<p class="why" role="status" data-why="Эх бодис ба бүтээгдэхүүний энерги хэвээр тул ΔH өөрчлөгдөхгүй. Катализатор зам, идэвхжлийн энерги, хурдыг өөрчилнө."></p>
+<p class="ask-act"><button type="button" class="btn next" hidden></button> <button type="button" class="back">Бүх оргилыг харах</button></p>
+</div>
+<details class="has">
+<summary>11-р ангид 13 хичээл, 277 сэдэв</summary>
+<ul class="subjects"><li class="s-math">Математик <b>40</b></li><li class="s-mongolian">Монгол хэл <b>12</b></li><li class="s-literature">Уран зохиол <b>10</b></li><li class="s-english">Англи хэл <b>22</b></li><li class="s-physics">Физик <b>31</b></li><li class="s-chemistry">Хими <b>11</b></li><li class="s-biology">Биологи <b>28</b></li><li class="s-history">Монголын түүх <b>10</b></li><li class="s-geography">Газарзүй <b>25</b></li><li class="s-social">Нийгэм судлал <b>34</b></li><li class="s-informatics">Мэдээллийн технологи <b>33</b></li><li class="s-russian">Орос хэл <b>10</b></li><li class="s-mongolian-script">Үндэсний бичиг <b>11</b></li></ul>
+</details>
+</div>
+<div class="grade grade-12" data-grade="12">
+<div class="ask s-biology">
+<p class="ask-from">12-р анги, Биологи</p>
+<h2 id="q12" tabindex="-1">Хүний биеийн эс хэдэн хромосомтой вэ?</h2>
+<div class="opts short" role="group" aria-labelledby="q12"><button type="button" class="opt" data-ok="0">44</button><button type="button" class="opt" data-ok="0">23</button><button type="button" class="opt" data-ok="0">47</button><button type="button" class="opt" data-ok="1">46</button></div>
+<p class="why" role="status" data-why="23 нь эцгээс, 23 нь эхээс: 23 + 23 = 46. 23 бол бэлгийн эсийн хромосом."></p>
+<p class="ask-act"><button type="button" class="btn next" hidden></button> <button type="button" class="back">Бүх оргилыг харах</button></p>
+</div>
+<details class="has">
+<summary>12-р ангид 16 хичээл, 262 сэдэв</summary>
+<ul class="subjects"><li class="s-math">Математик <b>39</b></li><li class="s-mongolian">Монгол хэл <b>11</b></li><li class="s-literature">Уран зохиол <b>10</b></li><li class="s-english">Англи хэл <b>10</b></li><li class="s-physics">Физик <b>30</b></li><li class="s-chemistry">Хими <b>26</b></li><li class="s-biology">Биологи <b>18</b></li><li class="s-history">Түүх <b>10</b></li><li class="s-geography">Газарзүй <b>10</b></li><li class="s-social">Нийгэм судлал <b>11</b></li><li class="s-informatics">Мэдээллийн технологи <b>38</b></li><li class="s-russian">Орос хэл <b>10</b></li><li class="s-mongolian-script">Үндэсний бичиг <b>13</b></li><li class="s-civics">Иргэний ёс зүйн боловсрол <b>8</b></li><li class="s-health">Эрүүл мэнд <b>10</b></li><li class="s-design-tech">Дизайн технологи <b>8</b></li></ul>
+</details>
+</div>
+</div>
+</section>
+
+<section class="cinema" aria-labelledby="cinema-title">
+<div class="cinema-text">
+<h2 id="cinema-title"><span>1911 он.</span> <span>Шөнийн тал.</span> <span>Хичээл эхэллээ.</span></h2>
+<p>9 дүгээр ангийн түүх морьтой элчийн киногоор, 10 дугаар ангийнх анхны галын киногоор нээгдэнэ. Хоёуланг нь эндээс дуутай нь үз.</p>
+</div>
+<div class="reel">
+<figure class="film" data-auto>
+<video poster="/assets/film-g9.f9d0895a41.webp" data-src="/assets/film-g9.73e6f947f8.mp4" width="720" height="1280" preload="none" muted loop playsinline aria-label="9 дүгээр ангийн түүхийн хичээлийн нээлтийн кино, 1911 он. Хэлсэн үг бичвэрээр дэлгэц дээр гарна."></video>
 <div class="film-bar">
-<button type="button" class="round" id="film-play" aria-label="Киног тоглуулах" data-play="Киног тоглуулах" data-pause="Киног түр зогсоох"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.2v13.6a1 1 0 0 0 1.5.8l11-6.8a1 1 0 0 0 0-1.6l-11-6.8A1 1 0 0 0 8 5.2z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-<button type="button" class="round" id="film-sound" aria-label="Дууг нээх" data-on="Дууг хаах" data-off="Дууг нээх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z"/><path class="i-on" d="M14.5 8.6a4.6 4.6 0 0 1 0 6.8M17 6a8.4 8.4 0 0 1 0 12"/><path class="i-off" d="m15.5 9.5 5 5m0-5-5 5"/></svg><span>Дуутай үзэх</span></button>
+<button type="button" class="round film-play" aria-label="1911 оны киног тоглуулах" data-play="1911 оны киног тоглуулах" data-pause="1911 оны киног түр зогсоох"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.2v13.6a1 1 0 0 0 1.5.8l11-6.8a1 1 0 0 0 0-1.6l-11-6.8A1 1 0 0 0 8 5.2z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+<button type="button" class="round film-sound" aria-label="1911 оны киног дуутай үзэх" data-on="1911 оны киноны дууг хаах" data-off="1911 оны киног дуутай үзэх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z"/><path class="i-on" d="M14.5 8.6a4.6 4.6 0 0 1 0 6.8M17 6a8.4 8.4 0 0 1 0 12"/><path class="i-off" d="m15.5 9.5 5 5m0-5-5 5"/></svg><span>Дуутай үзэх</span></button>
 </div>
+<figcaption>9-р анги, 1911 он</figcaption>
+</figure>
+<figure class="film">
+<video poster="/assets/film-g10.f86dbaec61.webp" data-src="/assets/film-g10.cdff073993.mp4" width="720" height="1280" preload="none" muted loop playsinline aria-label="10 дугаар ангийн түүхийн хичээлийн нээлтийн кино, чулуун зэвсгийн үе. Хэлсэн үг бичвэрээр дэлгэц дээр гарна."></video>
+<div class="film-bar">
+<button type="button" class="round film-play" aria-label="Чулуун зэвсгийн үеийн киног тоглуулах" data-play="Чулуун зэвсгийн үеийн киног тоглуулах" data-pause="Чулуун зэвсгийн үеийн киног түр зогсоох"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.2v13.6a1 1 0 0 0 1.5.8l11-6.8a1 1 0 0 0 0-1.6l-11-6.8A1 1 0 0 0 8 5.2z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+<button type="button" class="round film-sound" aria-label="Чулуун зэвсгийн үеийн киног дуутай үзэх" data-on="Чулуун зэвсгийн үеийн киноны дууг хаах" data-off="Чулуун зэвсгийн үеийн киног дуутай үзэх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z"/><path class="i-on" d="M14.5 8.6a4.6 4.6 0 0 1 0 6.8M17 6a8.4 8.4 0 0 1 0 12"/><path class="i-off" d="m15.5 9.5 5 5m0-5-5 5"/></svg><span>Дуутай үзэх</span></button>
 </div>
-<figcaption>9 дүгээр ангийн түүхийн хичээл энэ киногоор нээгдэнэ.</figcaption>
+<figcaption>10-р анги, чулуун зэвсгийн үе</figcaption>
 </figure>
 </div>
 </section>
 
-<section class="grades" id="grades" aria-labelledby="grades-title">
-<div class="wrap">
-<h2 id="grades-title">Чи хэддүгээр ангид сурдаг вэ?</h2>
-<p class="sub">Ангиа сонгоод нэг жинхэнэ асуултад нь хариулаад үз.</p>
-<fieldset class="picker">
-<legend class="sr">Анги сонгох</legend>
-<input type="radio" name="grade" id="g6" value="6"><label for="g6">6<span class="sr">-р анги</span></label>
-<input type="radio" name="grade" id="g7" value="7"><label for="g7">7<span class="sr">-р анги</span></label>
-<input type="radio" name="grade" id="g8" value="8"><label for="g8">8<span class="sr">-р анги</span></label>
-<input type="radio" name="grade" id="g9" value="9" checked><label for="g9">9<span class="sr">-р анги</span></label>
-<input type="radio" name="grade" id="g10" value="10"><label for="g10">10<span class="sr">-р анги</span></label>
-<input type="radio" name="grade" id="g11" value="11"><label for="g11">11<span class="sr">-р анги</span></label>
-<input type="radio" name="grade" id="g12" value="12"><label for="g12">12<span class="sr">-р анги</span></label>
-<div class="panels">
-<div class="grade grade-6">
-<div class="ask s-history">
-<p class="ask-from">Түүх, 6-р анги</p>
-<h3 id="q6">Эртний хүмүүсийн хамгийн их эрж хайдаг чулуу аль нь вэ?</h3>
-<div class="opts" role="group" aria-labelledby="q6"><button type="button" class="opt" data-ok="0">Шавар</button><button type="button" class="opt" data-ok="0">Элсэн чулуу</button><button type="button" class="opt" data-ok="0">Шохой</button><button type="button" class="opt" data-ok="1">Цахиур</button></div>
-<p class="why" role="status" data-why="Багаж хийх чулуу хатуу, амархан эмтэрч бутардаггүй байх ёстой: тийм чулуу бол цахиур."></p>
-</div>
-<div class="has">
-<h3>6-р ангид 13 хичээл, 252 сэдэв</h3>
-<ul class="subjects"><li class="s-math"><span>Математик</span> <b>52</b></li><li class="s-mongolian"><span>Монгол хэл</span> <b>19</b></li><li class="s-literature"><span>Уран зохиол</span> <b>22</b></li><li class="s-english"><span>Англи хэл</span> <b>43</b></li><li class="s-science"><span>Байгалийн ухаан</span> <b>28</b></li><li class="s-history"><span>Түүх</span> <b>16</b></li><li class="s-informatics"><span>Мэдээллийн технологи</span> <b>10</b></li><li class="s-mongolian-script"><span>Үндэсний бичиг</span> <b>10</b></li><li class="s-civics"><span>Иргэний ёс зүйн боловсрол</span> <b>18</b></li><li class="s-health"><span>Эрүүл мэнд</span> <b>10</b></li><li class="s-design-tech"><span>Дизайн технологи</span> <b>8</b></li><li class="s-art"><span>Дүрслэх урлаг</span> <b>8</b></li><li class="s-music"><span>Хөгжим</span> <b>8</b></li></ul>
-</div>
-</div>
-<div class="grade grade-7">
-<div class="ask s-biology">
-<p class="ask-from">Биологи, 7-р анги</p>
-<h3 id="q7">Вирус хаана үржих вэ?</h3>
-<div class="opts" role="group" aria-labelledby="q7"><button type="button" class="opt" data-ok="1">Зөвхөн амьд эсийн дотор</button><button type="button" class="opt" data-ok="0">Цэвэр усанд</button><button type="button" class="opt" data-ok="0">Хоолны үлдэгдэлд</button><button type="button" class="opt" data-ok="0">Агаарт</button></div>
-<p class="why" role="status" data-why="Вирус эсийн бодис, эрхтэнцрийг ашиглаж олширно. Гадаа тэр талст мэт идэвхгүй байна."></p>
-</div>
-<div class="has">
-<h3>7-р ангид 18 хичээл, 318 сэдэв</h3>
-<ul class="subjects"><li class="s-math"><span>Математик</span> <b>43</b></li><li class="s-mongolian"><span>Монгол хэл</span> <b>17</b></li><li class="s-literature"><span>Уран зохиол</span> <b>10</b></li><li class="s-english"><span>Англи хэл</span> <b>14</b></li><li class="s-physics"><span>Физик</span> <b>19</b></li><li class="s-chemistry"><span>Хими</span> <b>16</b></li><li class="s-biology"><span>Биологи</span> <b>28</b></li><li class="s-history"><span>Түүх</span> <b>22</b></li><li class="s-geography"><span>Газарзүй</span> <b>29</b></li><li class="s-social"><span>Нийгэм судлал</span> <b>22</b></li><li class="s-informatics"><span>Мэдээллийн технологи</span> <b>22</b></li><li class="s-russian"><span>Орос хэл</span> <b>10</b></li><li class="s-mongolian-script"><span>Үндэсний бичиг</span> <b>10</b></li><li class="s-civics"><span>Иргэний ёс зүйн боловсрол</span> <b>22</b></li><li class="s-design-tech"><span>Дизайн технологи</span> <b>8</b></li><li class="s-art"><span>Дүрслэх урлаг</span> <b>8</b></li><li class="s-music"><span>Хөгжим</span> <b>8</b></li><li class="s-pe"><span>Биеийн тамир</span> <b>10</b></li></ul>
-</div>
-</div>
-<div class="grade grade-8">
-<div class="ask s-geography">
-<p class="ask-from">Газарзүй, 8-р анги</p>
-<h3 id="q8">Дэлхийн хамгийн гүн нуур аль вэ?</h3>
-<div class="opts" role="group" aria-labelledby="q8"><button type="button" class="opt" data-ok="0">Виктория</button><button type="button" class="opt" data-ok="0">Каспий</button><button type="button" class="opt" data-ok="0">Хөвсгөл</button><button type="button" class="opt" data-ok="1">Байгаль</button></div>
-<p class="why" role="status" data-why="Байгаль 1 642 м гүн. Каспий хамгийн том ч гүнээрээ Байгалиас хол дутна."></p>
-</div>
-<div class="has">
-<h3>8-р ангид 19 хичээл, 337 сэдэв</h3>
-<ul class="subjects"><li class="s-math"><span>Математик</span> <b>51</b></li><li class="s-mongolian"><span>Монгол хэл</span> <b>16</b></li><li class="s-literature"><span>Уран зохиол</span> <b>10</b></li><li class="s-english"><span>Англи хэл</span> <b>18</b></li><li class="s-physics"><span>Физик</span> <b>21</b></li><li class="s-chemistry"><span>Хими</span> <b>15</b></li><li class="s-biology"><span>Биологи</span> <b>23</b></li><li class="s-history"><span>Түүх</span> <b>16</b></li><li class="s-geography"><span>Газарзүй</span> <b>30</b></li><li class="s-social"><span>Нийгэм судлал</span> <b>22</b></li><li class="s-informatics"><span>Мэдээллийн технологи</span> <b>26</b></li><li class="s-russian"><span>Орос хэл</span> <b>10</b></li><li class="s-mongolian-script"><span>Үндэсний бичиг</span> <b>17</b></li><li class="s-civics"><span>Иргэний ёс зүйн боловсрол</span> <b>18</b></li><li class="s-health"><span>Эрүүл мэнд</span> <b>10</b></li><li class="s-design-tech"><span>Дизайн технологи</span> <b>8</b></li><li class="s-art"><span>Дүрслэх урлаг</span> <b>8</b></li><li class="s-music"><span>Хөгжим</span> <b>8</b></li><li class="s-pe"><span>Биеийн тамир</span> <b>10</b></li></ul>
-</div>
-</div>
-<div class="grade grade-9">
-<div class="ask s-history">
-<p class="ask-from">Түүх, 9-р анги</p>
-<h3 id="q9">Монгол Улс тусгаар тогтнолоо хэдэн онд сэргээн тунхагласан бэ?</h3>
-<div class="opts" role="group" aria-labelledby="q9"><button type="button" class="opt" data-ok="1">1911</button><button type="button" class="opt" data-ok="0">1921</button><button type="button" class="opt" data-ok="0">1915</button><button type="button" class="opt" data-ok="0">1924</button></div>
-<p class="why" role="status" data-why="1911 оны 12 сарын 29-нд тунхагласан. 1921 бол ардын хувьсгалын он."></p>
-</div>
-<div class="has">
-<h3>9-р ангид 16 хичээл, 295 сэдэв</h3>
-<ul class="subjects"><li class="s-math"><span>Математик</span> <b>41</b></li><li class="s-mongolian"><span>Монгол хэл</span> <b>15</b></li><li class="s-literature"><span>Уран зохиол</span> <b>10</b></li><li class="s-english"><span>Англи хэл</span> <b>16</b></li><li class="s-physics"><span>Физик</span> <b>18</b></li><li class="s-chemistry"><span>Хими</span> <b>25</b></li><li class="s-biology"><span>Биологи</span> <b>27</b></li><li class="s-history"><span>Түүх</span> <b>18</b></li><li class="s-geography"><span>Газарзүй</span> <b>30</b></li><li class="s-social"><span>Нийгэм судлал</span> <b>22</b></li><li class="s-informatics"><span>Мэдээллийн технологи</span> <b>27</b></li><li class="s-russian"><span>Орос хэл</span> <b>10</b></li><li class="s-mongolian-script"><span>Үндэсний бичиг</span> <b>10</b></li><li class="s-civics"><span>Иргэний ёс зүйн боловсрол</span> <b>8</b></li><li class="s-health"><span>Эрүүл мэнд</span> <b>10</b></li><li class="s-design-tech"><span>Дизайн технологи</span> <b>8</b></li></ul>
-</div>
-</div>
-<div class="grade grade-10">
-<div class="ask s-history">
-<p class="ask-from">Монголын түүх, 10-р анги</p>
-<h3 id="q10">Чингис хаан аль бичгийг төрийн бичиг болгон зарласан бэ?</h3>
-<div class="opts" role="group" aria-labelledby="q10"><button type="button" class="opt" data-ok="0">Орхоны руни бичиг</button><button type="button" class="opt" data-ok="0">Согд бичиг</button><button type="button" class="opt" data-ok="1">Худам монгол бичиг</button><button type="button" class="opt" data-ok="0">Кирилл бичиг</button></div>
-<p class="why" role="status" data-why="Чингис хаан худам монгол бичгийг албан ёсоор төрийн бичиг болгон зарлав. Орхоны руни бичиг Түрэгийн үеийнх, согд бичгийг уйгурууд зээлдэн авсан."></p>
-</div>
-<div class="has">
-<h3>10-р ангид 16 хичээл, 306 сэдэв</h3>
-<ul class="subjects"><li class="s-math"><span>Математик</span> <b>50</b></li><li class="s-mongolian"><span>Монгол хэл</span> <b>12</b></li><li class="s-literature"><span>Уран зохиол</span> <b>10</b></li><li class="s-english"><span>Англи хэл</span> <b>22</b></li><li class="s-physics"><span>Физик</span> <b>23</b></li><li class="s-chemistry"><span>Хими</span> <b>42</b></li><li class="s-biology"><span>Биологи</span> <b>34</b></li><li class="s-history"><span>Монголын түүх</span> <b>10</b></li><li class="s-geography"><span>Газарзүй</span> <b>20</b></li><li class="s-social"><span>Нийгэм судлал</span> <b>27</b></li><li class="s-informatics"><span>Мэдээллийн технологи</span> <b>10</b></li><li class="s-russian"><span>Орос хэл</span> <b>10</b></li><li class="s-mongolian-script"><span>Үндэсний бичиг</span> <b>10</b></li><li class="s-civics"><span>Иргэний ёс зүйн боловсрол</span> <b>8</b></li><li class="s-health"><span>Эрүүл мэнд</span> <b>10</b></li><li class="s-design-tech"><span>Дизайн технологи</span> <b>8</b></li></ul>
-</div>
-</div>
-<div class="grade grade-11">
-<div class="ask s-chemistry">
-<p class="ask-from">Хими, 11-р анги</p>
-<h3 id="q11">Катализатор юуг өөрчлөхгүй вэ?</h3>
-<div class="opts" role="group" aria-labelledby="q11"><button type="button" class="opt" data-ok="0">Идэвхжлийн энерги</button><button type="button" class="opt" data-ok="0">Урвалын хурд</button><button type="button" class="opt" data-ok="1">Урвалын ΔH</button><button type="button" class="opt" data-ok="0">Урвалын явагдах зам</button></div>
-<p class="why" role="status" data-why="Эх бодис ба бүтээгдэхүүний энерги хэвээр тул ΔH өөрчлөгдөхгүй. Катализатор зам, идэвхжлийн энерги, хурдыг өөрчилнө."></p>
-</div>
-<div class="has">
-<h3>11-р ангид 13 хичээл, 254 сэдэв</h3>
-<ul class="subjects"><li class="s-math"><span>Математик</span> <b>40</b></li><li class="s-mongolian"><span>Монгол хэл</span> <b>12</b></li><li class="s-literature"><span>Уран зохиол</span> <b>10</b></li><li class="s-english"><span>Англи хэл</span> <b>22</b></li><li class="s-physics"><span>Физик</span> <b>31</b></li><li class="s-chemistry"><span>Хими</span> <b>11</b></li><li class="s-biology"><span>Биологи</span> <b>28</b></li><li class="s-history"><span>Монголын түүх</span> <b>10</b></li><li class="s-geography"><span>Газарзүй</span> <b>25</b></li><li class="s-social"><span>Нийгэм судлал</span> <b>34</b></li><li class="s-informatics"><span>Мэдээллийн технологи</span> <b>10</b></li><li class="s-russian"><span>Орос хэл</span> <b>10</b></li><li class="s-mongolian-script"><span>Үндэсний бичиг</span> <b>11</b></li></ul>
-</div>
-</div>
-<div class="grade grade-12">
-<div class="ask s-biology">
-<p class="ask-from">Биологи, 12-р анги</p>
-<h3 id="q12">Хүний биеийн эс хэдэн хромосомтой вэ?</h3>
-<div class="opts" role="group" aria-labelledby="q12"><button type="button" class="opt" data-ok="0">44</button><button type="button" class="opt" data-ok="0">23</button><button type="button" class="opt" data-ok="0">47</button><button type="button" class="opt" data-ok="1">46</button></div>
-<p class="why" role="status" data-why="23 нь эцгээс, 23 нь эхээс: 23 + 23 = 46. 23 бол бэлгийн эсийн хромосом."></p>
-</div>
-<div class="has">
-<h3>12-р ангид 16 хичээл, 234 сэдэв</h3>
-<ul class="subjects"><li class="s-math"><span>Математик</span> <b>39</b></li><li class="s-mongolian"><span>Монгол хэл</span> <b>11</b></li><li class="s-literature"><span>Уран зохиол</span> <b>10</b></li><li class="s-english"><span>Англи хэл</span> <b>10</b></li><li class="s-physics"><span>Физик</span> <b>30</b></li><li class="s-chemistry"><span>Хими</span> <b>26</b></li><li class="s-biology"><span>Биологи</span> <b>18</b></li><li class="s-history"><span>Түүх</span> <b>10</b></li><li class="s-geography"><span>Газарзүй</span> <b>10</b></li><li class="s-social"><span>Нийгэм судлал</span> <b>11</b></li><li class="s-informatics"><span>Мэдээллийн технологи</span> <b>10</b></li><li class="s-russian"><span>Орос хэл</span> <b>10</b></li><li class="s-mongolian-script"><span>Үндэсний бичиг</span> <b>13</b></li><li class="s-civics"><span>Иргэний ёс зүйн боловсрол</span> <b>8</b></li><li class="s-health"><span>Эрүүл мэнд</span> <b>10</b></li><li class="s-design-tech"><span>Дизайн технологи</span> <b>8</b></li></ul>
-</div>
-</div>
-</div>
-</fieldset>
-</div>
-</section>
-
-<section class="flow" aria-labelledby="flow-title">
-<div class="wrap flow-in">
-<div class="screens">
-<img class="shot shot-a" src="/assets/app-home.f239da1d33.webp" width="600" height="1304" loading="lazy" alt="Аппын нүүр дэлгэц: өдрийн зорилт, өнөөдөр давтах асуулт, хичээлүүд">
-<img class="shot shot-b" src="/assets/app-lesson.07cb830c59.webp" width="600" height="1304" loading="lazy" alt="Хичээлийн дэлгэц: язгуур хоёрыг тоон шулуун дээр буулгаж буй хөдөлгөөнт зураг">
-</div>
-<div class="flow-text">
-<h2 id="flow-title">Үзнэ, бодно, маргааш&nbsp;нь давтана</h2>
-<p>Сэдэв бүр богино тайлбараар эхэлнэ. Язгуур хоёр тоон шулууны хаана байдгийг уншихын оронд нүдээрээ харна.</p>
-<p>Дараа нь өөрөө бодно. Буруу хариулбал зөв хариу төдийгүй яагаад гэдгийг нь шууд тайлбарлана.</p>
-<p>Алдсан асуулт алга болохгүй. Апп түүнийг чинь мартахаас өмнө буцааж гаргаж ирнэ.</p>
-<img class="flow-cat" src="/assets/char-read.7476819880.webp" width="440" height="440" loading="lazy" alt="">
-</div>
-</div>
+<section class="trail" aria-labelledby="trail-title">
+<picture class="trail-scene"><source media="(max-aspect-ratio: 19/20)" srcset="/assets/camp-tall.305d35a007.webp" width="860" height="1860"><img src="/assets/camp.333c3d4777.webp" width="1920" height="1080" loading="lazy" alt=""></picture>
+<h2 id="trail-title">Гурван алхмаар өгсөнө</h2>
+<ol class="steps">
+<li><img class="phone" src="/assets/app-lesson.07cb830c59.webp" width="600" height="1304" loading="lazy" alt="Хичээлийн дэлгэц: язгуур хоёрыг тоон шулуун дээр буулгаж буй хөдөлгөөнт зураг"><div class="ridge"><h3>Үзнэ</h3><p>Сэдэв бүр богино тайлбараар эхэлнэ. Язгуур хоёр тоон шулууны хаана байдгийг уншихын оронд нүдээрээ харна.</p></div></li>
+<li><img class="phone" src="/assets/app-question.d1a21661fe.webp" width="600" height="1304" loading="lazy" alt="Асуултын дэлгэц: сонгосон хариулт буруу, доор нь зөв хариу ба тайлбар гарсан байна"><div class="ridge"><h3>Бодно</h3><p>Дараа нь өөрөө бодно. Буруу хариулбал зөв хариу төдийгүй яагаад гэдгийг нь шууд тайлбарлана.</p></div></li>
+<li><img class="phone" src="/assets/app-home.f239da1d33.webp" width="600" height="1304" loading="lazy" alt="Аппын нүүр дэлгэц: өдрийн зорилт, өнөөдөр давтах асуултууд"><div class="ridge"><h3>Давтана</h3><p>Алдсан асуулт алга болохгүй. Апп түүнийг чинь мартахаас өмнө буцааж гаргаж ирнэ.</p></div></li>
+</ol>
 </section>
 
 <section class="exams" id="exams" aria-labelledby="exams-title">
-<div class="wrap exams-in">
-<div class="exams-text">
-<h2 id="exams-title">ЭЕШ-д өмнөх жилүүдийн даалгавраар нь бэлд</h2>
-<p class="exams-lead">10 хичээлийн 5 660 даалгавар: өмнөх жилүүдийн 56 хувилбар, 10 жишиг тест, сэдэвчилсэн дасгал. Даалгавар бүр тайлбартай.</p>
+<div class="exams-head">
+<div>
+<h2 id="exams-title">Өмнөх жилүүдийн ЭЕШ энд дэлгээстэй байна</h2>
+<p>10 хичээлийн 5 660 даалгавар: 56 хувилбар, 10 жишиг тест, сэдэвчилсэн дасгал. Даалгавар бүр тайлбартай.</p>
+</div>
+<img class="falcon" src="/assets/char-shonkhor.69530deecf.webp" width="640" height="640" loading="lazy" alt="">
+</div>
+<ul class="board">
+<li><h3>Математик</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li><li><b>2016</b><span>C</span><span>D</span></li><li><b>2015</b><span>A</span><span>B</span><span>C</span><span>D</span></li><li><b>2014</b><span>A</span><span>B</span><span>C</span><span>D</span></li><li><b>2013</b><span>A</span><span>B</span><span>C</span><span>D</span></li><li><b>2012</b><span>A</span><span>B</span></li></ul></li>
+<li><h3>Монгол хэл</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li></ul></li>
+<li><h3>Англи хэл</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li></ul></li>
+<li><h3>Физик</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li></ul></li>
+<li><h3>Хими</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li></ul></li>
+<li><h3>Биологи</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li></ul></li>
+<li><h3>Түүх</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li></ul></li>
+<li><h3>Газарзүй</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li></ul></li>
+<li><h3>Нийгэм судлал</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li></ul></li>
+<li><h3>Орос хэл</h3><ul><li><b>2026</b><span>A</span><span>B</span><span>C</span><span>D</span></li></ul></li>
+</ul>
 <dl class="abroad">
 <div><dt>SAT</dt><dd>Digital SAT-ийн дасгал, богиносгосон жишиг тест</dd></div>
 <div><dt>IELTS</dt><dd>Academic Reading-ийн жишиг тест, дасгал</dd></div>
 <div><dt>TOEFL</dt><dd>iBT Reading-ийн жишиг тест, дасгал</dd></div>
 </dl>
 <p class="fine">Оргил нь ЭЕШ-ийг зохион байгуулагч байгууллага, College Board, IELTS-ийн эзэд, ETS-тэй холбоогүй. Аппын оноо бол ойролцоо тооцоо.</p>
-</div>
-<div class="exams-art">
-<img class="shot" src="/assets/app-exams.034211bbdd.webp" width="600" height="1304" loading="lazy" alt="Аппын шалгалтын дэлгэц: ЭЕШ-ийн хичээлүүд">
-<img class="falcon" src="/assets/char-shonkhor.86be167e39.webp" width="440" height="440" loading="lazy" alt="">
-</div>
-</div>
 </section>
 
 <section class="tutors" id="tutors" aria-labelledby="tutors-title">
-<div class="wrap">
-<h2 id="tutors-title">Хариуг хэлж өгдөггүй, олоход чинь тусалдаг багш нар</h2>
-<p class="sub">Таван дүр, таван өөр арга. Ойлгомжтой санагдсаныгаа сонго, хүссэн үедээ соль.</p>
-<ul class="cast">
-<li><img src="/assets/char-buural.4f10355ccb.webp" width="440" height="440" loading="lazy" alt=""><h3>Буурал</h3><p>Түүх, уран зохиолыг үлгэр, зүйрлэлээр эхэлж тайлдаг.</p></li>
-<li><img src="/assets/char-mazaalai.2e2c33f990.webp" width="440" height="440" loading="lazy" alt=""><h3>Мазаалай</h3><p>Математикийг яарахгүй, нэг удаад нэг алхмаар учирлана.</p></li>
-<li class="first"><img src="/assets/char-tsookhor.f39c3a2d58.webp" width="440" height="440" loading="lazy" alt=""><h3>Цоохор</h3><p>Асуулт асууж, хариуг нь чамтай хамт олно. Бүх хичээлийн хөтөч.</p></li>
-<li><img src="/assets/char-shonkhor.86be167e39.webp" width="440" height="440" loading="lazy" alt=""><h3>Шонхор</h3><p>Шалгалтын дасгалжуулагч. Товч, тодорхой, зорилготой.</p></li>
-<li><img src="/assets/char-takhi.ef99fd4f9b.webp" width="440" height="440" loading="lazy" alt=""><h3>Тахь</h3><p>Англиар их яриулж, алдааг чинь зөөлөн засна.</p></li>
-</ul>
-<p class="fine">Асуултаа бичих, эсвэл бодлогынхоо зургийг илгээж болно. Жинхэнэ AI багштай ярихад бүртгэл хэрэгтэй, бүртгэлгүй үед энгийн багш ажиллана. AI алдаж болох тул чухал хариуг багш, сурах бичгээр шалгаарай.</p>
+<div class="tutors-head">
+<h2 id="tutors-title">Хариуг хэлж өгдөггүй, олоход чинь тусалдаг</h2>
+<p>Таван AI багш, таван өөр арга. Аль нэгийг нь товшиж танилц.</p>
 </div>
+<fieldset class="cast">
+<legend class="sr">AI багш сонгох</legend>
+<input type="radio" name="tutor" id="t-buural"><input type="radio" name="tutor" id="t-mazaalai"><input type="radio" name="tutor" id="t-tsookhor" checked><input type="radio" name="tutor" id="t-shonkhor"><input type="radio" name="tutor" id="t-takhi">
+<div class="says" aria-live="polite">
+<div class="say say-buural"><p>За, сайн уу. Би Буурал, AI багш. Холын аян нэг алхмаас эхэлдэг. Өнөөдөр хаашаа явах вэ?</p><p>Түүх, уран зохиолыг үлгэр, зүйрлэлээр эхэлж тайлдаг.</p></div>
+<div class="say say-mazaalai"><p>Сайн байна уу. Би Мазаалай, AI багш. Яарах хэрэггүй, нэг нэгээр нь ойлгоод явъя. Юунаас эхлэх вэ?</p><p>Математикийг нэг удаад нэг алхмаар учирлана.</p></div>
+<div class="say say-tsookhor"><p>Сайн уу! Би Цоохор, AI багш. Өнөөдөр юуг хамт олж мэдэх вэ?</p><p>Асуулт асууж, хариуг нь чамтай хамт олно. Бүх хичээлийн хөтөч.</p></div>
+<div class="say say-shonkhor"><p>Сайн уу. Шонхор байна, AI багш. Зорилго юу вэ? Бодлогоо бич, эсвэл шалгалтаа хэл.</p><p>Шалгалтын дасгалжуулагч. Товч, тодорхой, зорилготой.</p></div>
+<div class="say say-takhi"><p>Hey! Би Тахь, AI багш. Let's go: өнөөдөр англиар ярилцах уу, эсвэл бодлого бодох уу?</p><p>Англиар их яриулж, алдааг чинь зөөлөн засна.</p></div>
+</div>
+<div class="lineup">
+<label for="t-buural"><img src="/assets/char-buural.78111494a0.webp" width="640" height="640" loading="lazy" alt=""><span>Буурал</span></label>
+<label for="t-mazaalai"><img src="/assets/char-mazaalai.642fc2b3ca.webp" width="640" height="640" loading="lazy" alt=""><span>Мазаалай</span></label>
+<label for="t-tsookhor"><img src="/assets/char-tsookhor.970eaff5f6.webp" width="640" height="640" loading="lazy" alt=""><span>Цоохор</span></label>
+<label for="t-shonkhor"><img src="/assets/char-shonkhor.69530deecf.webp" width="640" height="640" loading="lazy" alt=""><span>Шонхор</span></label>
+<label for="t-takhi"><img src="/assets/char-takhi.18fe0557d6.webp" width="640" height="640" loading="lazy" alt=""><span>Тахь</span></label>
+</div>
+</fieldset>
+<p class="fine">Асуултаа бичих, эсвэл бодлогынхоо зургийг илгээж болно. Жинхэнэ AI багштай ярихад бүртгэл хэрэгтэй, бүртгэлгүй үед энгийн багш ажиллана. AI алдаж болох тул чухал хариуг багш, сурах бичгээр шалгаарай.</p>
 </section>
 
 <section class="parents" id="parents" aria-labelledby="parents-title">
-<div class="wrap parents-in">
-<div>
+<div class="parents-head">
 <h2 id="parents-title">Эцэг эхэд</h2>
 <p>Хүүхэд тань бүртгэлгүйгээр суралцаж болно. Тэр үед ахиц нь зөвхөн өөрийнх нь төхөөрөмж дээр байна.</p>
 <p><a href="/privacy/">Нууцлалын бодлогыг бүтнээр нь унших</a></p>
 </div>
 <dl>
-<div><dt>Үнэгүй</dt><dd>Хичээл, сорил, давтлага, AI багшийн үндсэн боломж үргэлж үнэгүй. Апп дотор худалдан авалт байхгүй.</dd></div>
+<div><dt>Үнэгүй</dt><dd>Хичээл, сорил, давтлага, AI багшийн үндсэн боломж үнэгүй. Апп дотор худалдан авалт байхгүй.</dd></div>
 <div><dt>Зар, мөрдөгч байхгүй</dt><dd>Хүүхдэд зар харуулахгүй, мэдээллийг нь худалдахгүй. Энэ сайт cookie хэрэглэдэггүй.</dd></div>
 <div><dt>Бүртгэл таны зөвшөөрлөөр нээгдэнэ</dt><dd>18 нас хүрээгүй сурагч бүртгүүлэхэд танд имэйл очно. Зөвшөөрлөө хүссэн үедээ буцаана.</dd></div>
 <div><dt>13-аас доош насанд нэмэлт хамгаалалт</dt><dd>Лиг, AI багшийн чөлөөт асуулт анхнаасаа хаалттай байна.</dd></div>
 </dl>
-</div>
 </section>
 
-<section class="dawn" aria-labelledby="dawn-title">
-<picture class="dawn-scene"><source media="(max-width: 759px)" srcset="/assets/dawn-1000.168aa36bdf.webp" width="1000" height="500"><img src="/assets/dawn-1920.e07cfd83b3.webp" width="1920" height="960" loading="lazy" alt=""></picture>
+<section class="dawn" id="dawn" aria-labelledby="dawn-title">
+<picture class="dawn-scene"><source media="(max-aspect-ratio: 19/20)" srcset="/assets/summit-tall.d96683f5fc.webp" width="860" height="1860"><img src="/assets/summit.555dfba517.webp" width="1920" height="1080" loading="lazy" alt=""></picture>
 <div class="dawn-in">
 <h2 id="dawn-title">Удахгүй үүр цайна</h2>
-<p>Онлайн хичээлийн хаалга энэ хуудсан дээр нээгдэнэ.</p>
+<p id="dawn-tally">Онлайн хичээл энэ хуудсан дээр нээгдэнэ. Тэр хүртэл долоон галаа асаагаад бай.</p>
+<p class="act"><a class="btn" href="#grades">Гал асаах</a></p>
 </div>
 </section>
 

@@ -1,0 +1,338 @@
+/* Гарчиг: Geologica, SHRP тэнхлэг нь дээд цэгтээ. Үсгийн огтлол нь талстай уулсынхтай адил хурц. */
+@font-face { font-family: Geologica; src: url("/assets/geologica.e540079c0c.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url("/assets/nunito-sans.8e3ecf9fb0.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --night: #24327a; --night-deep: #1a2560; --violet: #6c56f0; --violet-edge: #4630b8;
+  --dawn: #e0a648; --plum: #3b1322; --snow: #f4f4fa; --ink: #1c1b33; --ink-2: #4b4a68;
+  --sun: #ffc41f; --sun-edge: #b87a00; --red: #b5452f; --green: #14704f;
+  --fire: #ff9b2f; --moon: #e6ebff;
+  --display: Geologica, "Trebuchet MS", sans-serif;
+  --pad: clamp(1.25rem, 5vw, 4.5rem);
+  --side: max(var(--pad), calc((100vw - 76rem) / 2));
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--snow); color: var(--ink); font: 400 1.0625rem/1.6 "Nunito Sans", system-ui, sans-serif; overflow-wrap: break-word; }
+body:not(.home) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+body:not(.home) > main { flex: 1; }
+img, video, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, dt, legend { font-family: var(--display); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
+ul { list-style: none; }
+a { color: var(--violet-edge); text-underline-offset: .18em; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+main:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: #fff; padding: .75rem 1rem; border-radius: 0 0 12px 12px; }
+.skip:focus { top: 0; }
+.wrap { padding-inline: var(--side); }
+.fine { font-size: .9375rem; color: var(--ink-2); }
+
+/* Товч: аппын адил доод ирмэгтэй, дарахад суудаг */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .75rem 1.875rem; border: 0; border-radius: 12px; background: var(--sun); color: var(--ink); box-shadow: 0 5px 0 var(--sun-edge); font: 800 1.125rem/1.2 var(--display); text-decoration: none; cursor: pointer; transition: transform .08s, box-shadow .08s; }
+.btn:hover { background: #ffcf47; }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sun-edge); }
+.btn-small { min-height: 2.75rem; padding: .5rem 1.125rem; border-radius: 10px; font-size: 1rem; box-shadow: 0 4px 0 var(--sun-edge); }
+.btn-quiet { background: #e4e1fb; box-shadow: 0 5px 0 #b3abea; }
+.btn-quiet:hover { background: #d8d3fa; }
+.btn-danger { background: var(--red); color: #fff; box-shadow: 0 5px 0 #7c2a1b; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-danger:hover { background: #a33c28; }
+
+/* Дээд мөр */
+.top { display: flex; align-items: center; gap: 1.5rem; padding: 1rem var(--side); }
+.brand { display: flex; align-items: center; gap: .625rem; font: 800 1.5rem/1 var(--display); letter-spacing: -.02em; color: inherit; text-decoration: none; }
+.brand img { border-radius: 11px; }
+.top-nav { display: none; gap: 1.75rem; margin-left: auto; font-weight: 700; }
+.top-nav a { color: inherit; text-decoration: none; padding: .5rem 0; }
+.top-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.top .btn { margin-left: auto; }
+.home .top { position: absolute; inset: 0 0 auto; z-index: 3; color: #fff; }
+.home .top :focus-visible, .climb :focus-visible, .cinema :focus-visible, .exams :focus-visible, .cast :focus-visible { outline-color: var(--sun); }
+
+/* ---------- Нүүр хуудас: долоон оргил ---------- */
+.home { background: var(--night); }
+html:has(.home) { scroll-padding-top: 0; }
+.home main > section { position: relative; z-index: 1; }
+.world { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: var(--night); }
+.world img, .world canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.world canvas { opacity: 0; transition: opacity .9s; }
+.world canvas.on { opacity: 1; }
+
+/* бүтэн дэлгэцийн хэсгүүд ирмэг хүртэл тэлнэ */
+.home .top, .climb, .cinema, .trail, .dawn { --side: var(--pad); }
+.climb { min-height: 100vh; min-height: 100svh; color: #fff; padding: 5.5rem var(--side) 2.5rem; display: flex; flex-direction: column; }
+.climb h1 { font-size: clamp(2.5rem, 13vw, 5.5rem); font-weight: 900; line-height: .95; letter-spacing: -.045em; }
+.climb h1 span { display: block; }
+.lead { font-size: 1.125rem; margin-top: 1rem; }
+.climb .lead { max-width: 27rem; margin-top: 1.25rem; font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 700; line-height: 1.4; }
+.facts { position: absolute; inset: auto 0 0; padding: .75rem var(--side) .875rem; background: rgb(20 28 80 / .93); font-size: 1rem; line-height: 1.45; }
+.intro .act { margin-top: 1.375rem; }
+.peaks { display: flex; gap: .5rem; margin: auto 0 5rem; padding-top: 2rem; }
+.peaks input, .cast input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.peaks label { flex: 1; display: grid; place-items: center; min-width: 2.5rem; height: 3rem; border-radius: 10px; background: var(--moon); color: var(--night-deep); font: 800 1.375rem/1 var(--display); letter-spacing: -.03em; cursor: pointer; }
+.peaks label:hover { background: #fff; }
+.peaks label.lit { background: var(--fire); color: var(--ink); }
+.peaks input:focus-visible + label { outline: 3px solid var(--sun); outline-offset: 3px; }
+.gl .peaks { position: absolute; inset: 0; margin: 0; padding: 0; pointer-events: none; }
+.gl .peaks label { position: absolute; left: 0; top: 0; width: 3rem; pointer-events: auto; transform: translate(-9rem, 0); }
+/* тооноос оргил руу заасан үзүүр */
+.gl .peaks label::after { content: ""; position: absolute; top: calc(100% - 1px); left: 50%; width: .875rem; height: .5rem; margin-left: -.4375rem; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+.panels { margin-top: 2.5rem; }
+.js .grade { display: none; }
+.js .grade.on { display: block; }
+.grade { max-width: 35rem; }
+.js .climb:not(.at) .panels { display: none; }
+.climb.at .intro, .gl .climb.at .peaks { visibility: hidden; position: absolute; }
+.climb.at { padding-top: 37svh; }
+.gl .grade.on { animation: rise .7s .75s both cubic-bezier(.2, .8, .3, 1); }
+@keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+.ask, .has { background: rgb(20 28 80 / .93); }
+.ask { padding: 1.375rem 1.25rem 1.25rem; border-radius: 20px 20px 0 0; }
+.ask-from { font-weight: 700; color: #c3ccff; }
+.ask h2 { font-size: clamp(1.3125rem, 2.5vw, 2rem); line-height: 1.18; margin-top: .375rem; }
+.ask h2:focus { outline: none; }
+.opts { display: grid; gap: .5rem; margin-top: 1.125rem; }
+.opts.short { grid-template-columns: 1fr 1fr; }
+.opt { min-height: 3.125rem; padding: .625rem 1rem; text-align: left; border: 0; border-radius: 10px; background: var(--moon); color: var(--ink); box-shadow: 0 4px 0 #8d98d6; font: 700 1.0625rem/1.3 "Nunito Sans", sans-serif; cursor: pointer; }
+.opt:hover { background: #fff; }
+.opt:active { transform: translateY(3px); box-shadow: 0 1px 0 #8d98d6; }
+.opt.right { background: var(--fire); box-shadow: 0 4px 0 #a9560a; }
+.opt.wrong { background: #6f7ab8; color: #fff; box-shadow: 0 4px 0 #3c4686; }
+.why { min-height: 1.6em; margin-top: 1rem; }
+.why b { font-family: var(--display); font-weight: 800; color: var(--fire); }
+.ask-act { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: .75rem; }
+.back { min-height: 2.75rem; padding: 0; border: 0; background: none; color: #fff; font: 700 1rem/1.3 "Nunito Sans", sans-serif; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.has { margin-top: 2px; border-radius: 0 0 20px 20px; padding: 0 1.25rem; }
+.has summary { padding: .875rem 0; font-weight: 700; cursor: pointer; }
+.subjects { padding-bottom: 1.125rem; columns: 2; column-gap: 1.5rem; }
+.subjects li { break-inside: avoid; padding: .1875rem 0; line-height: 1.3; }
+.subjects b { color: #c3ccff; font-weight: 700; }
+
+/* Кино */
+.cinema { background: var(--night-deep) url("/assets/night-1280.1fb56ac60e.webp") 30% 100% / cover no-repeat; color: #fff; padding-top: 5rem; }
+.cinema::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(20 28 80 / .78), rgb(20 28 80 / .5) 60%, rgb(20 28 80 / 0)); }
+.cinema-text { position: relative; padding-inline: var(--side); }
+h2 { font-size: clamp(2.125rem, 5vw, 4.5rem); letter-spacing: -.035em; line-height: 1; }
+.cinema h2 span { display: block; }
+.cinema-text p { margin-top: 1.25rem; font-size: 1.125rem; max-width: 26rem; }
+.reel { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 2.5rem; }
+.film { position: relative; flex: 0 0 84vw; scroll-snap-align: start; background: var(--plum); }
+.film video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.film-bar { position: absolute; inset: .75rem .75rem auto; display: flex; justify-content: space-between; }
+.round { display: inline-flex; align-items: center; gap: .5rem; min-width: 3rem; min-height: 3rem; padding: 0 .75rem; border: 0; border-radius: 10px; background: rgb(26 20 40 / .82); color: #fff; font: 800 .9375rem/1 "Nunito Sans", sans-serif; cursor: pointer; }
+.round:hover { background: rgb(26 20 40); }
+.round svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.film-sound svg { stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.film-sound .i-on, .film-sound .i-off { fill: none; }
+.i-pause, .i-on, .playing .i-play, .loud .i-off, .loud .film-sound span { display: none; }
+.playing .i-pause, .loud .i-on { display: inline; }
+.film figcaption { padding: .75rem 1rem .875rem; background: var(--plum); font-weight: 700; }
+
+/* Гурван алхам: цасан нуруу баруун тийш өгсөнө */
+.trail { background: #4b3f8c; color: #fff; padding-top: 5rem; overflow: hidden; }
+.trail-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.trail h2 { position: relative; padding-inline: var(--side); }
+.steps { position: relative; list-style: none; margin-top: 2.5rem; }
+.steps li { position: relative; }
+.phone { width: 15rem; height: 25rem; object-fit: cover; object-position: 50% 0; margin: 0 auto; border-radius: 26px 26px 0 0; box-shadow: 0 0 0 7px var(--ink); }
+.ridge { position: relative; margin-top: -4.5rem; padding: 6.5rem var(--pad) 3.5rem; color: var(--ink); background: var(--snow); clip-path: polygon(0 3.5rem, 17% 1.25rem, 31% 2.75rem, 58% 0, 77% 2.25rem, 100% .5rem, 100% 100%, 0 100%); }
+.ridge::before { content: ""; position: absolute; inset: 0; background: #dde1f7; clip-path: polygon(17% 1.25rem, 31% 2.75rem, 58% 0, 77% 2.25rem, 100% .5rem, 100% 4rem, 91% 3.25rem, 77% 2.25rem, 67% 5.75rem, 63% 3rem, 58% 0, 31% 2.75rem, 23% 4.75rem, 20% 3rem, 17% 1.25rem); }
+.ridge h3 { position: relative; font-size: 2rem; }
+.ridge p { position: relative; margin-top: .5rem; max-width: 24rem; font-size: 1.125rem; }
+
+/* ЭЕШ: хувилбар бүр нэг хуудас */
+.exams { background: var(--plum); color: #fff; padding: 5rem var(--side); }
+.exams-head h2 { max-width: 15ch; }
+.exams-head p { margin-top: 1.25rem; font-size: 1.1875rem; max-width: 34rem; }
+.falcon { width: 13rem; margin: 1rem 0 -1.25rem auto; position: relative; z-index: 1; }
+.board > li { display: grid; gap: .75rem; padding: 1rem 0 1.125rem; border-top: 2px solid #6a3044; }
+.board h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+.board ul { display: flex; flex-wrap: wrap; gap: .625rem .75rem; }
+.board ul li { display: flex; align-items: center; gap: .25rem; min-width: 9.75rem; }
+.board b { margin-right: .3125rem; font-weight: 700; color: #e9c3ce; font-variant-numeric: tabular-nums; }
+.board span { display: grid; place-items: center; width: 1.5rem; height: 2rem; background: #ffe9cf; color: var(--plum); font: 800 .9375rem/1 var(--display); clip-path: polygon(0 0, 68% 0, 100% 24%, 100% 100%, 0 100%); }
+.abroad { display: grid; gap: 1.5rem; margin-top: 3rem; }
+.abroad dt { font-size: 2.25rem; color: var(--fire); }
+.abroad dd { margin-top: .25rem; max-width: 22rem; }
+.exams .fine { margin-top: 2.5rem; color: #e6cfd6; max-width: 44rem; }
+
+/* Багш нар: өнгө нь сонгосон дүрийнхээ хувцаснаас гарна */
+.tutors { --tone: #b9430f; background: var(--tone); color: #fff; padding: 5rem 0 2.5rem; overflow: hidden; transition: background-color .5s; }
+.tutors:has(#t-buural:checked) { --tone: #a92c68; }
+.tutors:has(#t-mazaalai:checked) { --tone: #7d4316; }
+.tutors:has(#t-shonkhor:checked) { --tone: #245aa8; }
+.tutors:has(#t-takhi:checked) { --tone: #1b7440; }
+.tutors-head { padding-inline: var(--side); }
+.tutors h2 { max-width: 15ch; }
+.tutors-head p { margin-top: 1rem; font-size: 1.1875rem; }
+.cast { position: relative; min-width: 0; margin-top: 2rem; }
+.says { display: grid; padding-inline: var(--side); }
+.say { grid-area: 1 / 1; visibility: hidden; align-self: end; background: #fff; color: var(--ink); border-radius: 18px; padding: 1.25rem 1.375rem 1.375rem; }
+.say p:first-child { font: 700 1.25rem/1.3 var(--display); letter-spacing: -.01em; }
+.say p + p { margin-top: .625rem; color: var(--ink-2); }
+#t-buural:checked ~ .says .say-buural, #t-mazaalai:checked ~ .says .say-mazaalai, #t-tsookhor:checked ~ .says .say-tsookhor,
+#t-shonkhor:checked ~ .says .say-shonkhor, #t-takhi:checked ~ .says .say-takhi { visibility: visible; }
+.lineup { display: flex; align-items: flex-end; max-width: 92rem; margin: 0 auto; padding: 0 .25rem; }
+.lineup label { flex: 1 1 0; min-width: 0; text-align: center; cursor: pointer; transition: flex-grow .45s cubic-bezier(.2, .8, .3, 1); }
+.lineup img { width: 100%; }
+.lineup span { display: inline-block; padding: .25rem .125rem; font: 800 clamp(.75rem, 1.6vw, 1.375rem)/1.2 var(--display); letter-spacing: -.02em; }
+.lineup label:hover span { text-decoration: underline; text-underline-offset: .2em; }
+#t-buural:checked ~ .lineup [for=t-buural], #t-mazaalai:checked ~ .lineup [for=t-mazaalai], #t-tsookhor:checked ~ .lineup [for=t-tsookhor],
+#t-shonkhor:checked ~ .lineup [for=t-shonkhor], #t-takhi:checked ~ .lineup [for=t-takhi] { flex-grow: 2.6; }
+#t-buural:focus-visible ~ .lineup [for=t-buural], #t-mazaalai:focus-visible ~ .lineup [for=t-mazaalai], #t-tsookhor:focus-visible ~ .lineup [for=t-tsookhor],
+#t-shonkhor:focus-visible ~ .lineup [for=t-shonkhor], #t-takhi:focus-visible ~ .lineup [for=t-takhi] { outline: 3px solid var(--sun); outline-offset: -3px; border-radius: 12px; }
+.tutors .fine { margin: 1.75rem var(--side) 0; max-width: 46rem; color: #fff; }
+
+/* Эцэг эх */
+.parents { background: var(--snow); padding: 5rem var(--side); display: grid; gap: 2.5rem; }
+.parents-head p { margin-top: 1.125rem; font-size: 1.1875rem; max-width: 28rem; }
+.parents dl { display: grid; gap: 1.75rem; }
+.parents dt { font-size: 1.375rem; }
+.parents dd { margin-top: .375rem; color: var(--ink-2); max-width: 34rem; }
+
+/* Үүр: камер хамгийн өндөр оргил руу өгсөж, нар мандана */
+.dawn { min-height: 118vh; min-height: 118svh; overflow: hidden; }
+.dawn-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 100%; }
+.gl .dawn-scene { display: none; }
+.dawn-in { position: sticky; top: 0; padding: 15svh var(--side) 0; color: var(--plum); }
+.dawn h2 { font-size: clamp(2.75rem, 8.1vw, 8.25rem); font-weight: 900; line-height: .95; letter-spacing: -.045em; max-width: 9ch; }
+.dawn p { margin-top: 1.25rem; font-size: 1.25rem; font-weight: 700; max-width: 24rem; line-height: 1.4; }
+.gl .dawn-in { color: #fff; transition: color 1.6s; }
+.gl .dawn.up .dawn-in { color: var(--plum); transition-delay: 1.9s; }
+
+.foot { position: relative; z-index: 1; background: var(--ink); color: #d9d8ea; padding: 2.5rem var(--side); display: grid; gap: 1.25rem; }
+.foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.foot a { color: #fff; display: inline-block; padding: .25rem 0; }
+.foot :focus-visible { outline-color: var(--sun); }
+
+/* Бичвэр хуудас */
+.doc .top, .lost .top { background: var(--night); color: #fff; }
+.doc .top :focus-visible, .lost .top :focus-visible { outline-color: var(--sun); }
+.doc-in { max-width: 46rem; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem 5rem; }
+.doc-in h1 { font-size: clamp(2rem, 5.5vw, 3.25rem); letter-spacing: -.015em; }
+.doc-in h2 { font-size: 1.5rem; margin-top: 2.75rem; }
+.doc-in h3 { font-size: 1.125rem; margin-top: 1.625rem; }
+.doc-in p, .doc-in ul, .doc-in ol { margin-top: .75rem; }
+.doc-in .lead { font-size: 1.1875rem; margin-top: 1.25rem; }
+.doc-in ul { list-style: disc; }
+.doc-in ul, .doc-in ol { padding-left: 1.375rem; }
+.doc-in li + li { margin-top: .375rem; }
+.doc-in .fine { margin-top: 2.5rem; }
+.table { margin-top: 1.125rem; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 1rem; line-height: 1.45; }
+th { font-family: var(--display); font-weight: 800; border-bottom: 3px solid var(--violet); }
+th, td { padding: .75rem 1rem .75rem 0; text-align: left; vertical-align: top; }
+td { border-bottom: 1px solid #d6d5e8; }
+
+.consent h1 { font-size: clamp(1.625rem, 4.5vw, 2.25rem); }
+#msg { font-weight: 800; font-size: 1.125rem; }
+.ask-box { background: #fff; border-radius: 22px; padding: 1.25rem 1.375rem 1.375rem; margin-top: 1rem; }
+.ask-box h2 { font-size: 1.1875rem; margin-top: 0; }
+.ask-box label { display: flex; gap: .75rem; margin-top: 1rem; font-weight: 700; }
+.ask-box label[for] { display: block; }
+.ask-box input[type=checkbox] { flex: none; width: 1.5rem; height: 1.5rem; margin: .0625rem 0 0; accent-color: var(--violet-edge); }
+.ask-box input[type=number] { margin-top: .5rem; width: 9rem; min-height: 3rem; padding: .5rem .75rem; font: inherit; border: 2px solid #8a89a6; border-radius: 12px; }
+.ask-box .btn { margin: 1.25rem .75rem .25rem 0; }
+.ask-box .fine { margin-top: 1.25rem; }
+
+.lost-in { min-height: 60vh; padding: 3rem 1.25rem 5rem; text-align: center; }
+.lost-in img { width: 15rem; margin: 0 auto; }
+.lost h1 { font-size: clamp(1.75rem, 5vw, 3rem); margin-top: .5rem; }
+.lost p { margin-top: 1rem; }
+
+@media (max-width: 22.5rem) {
+  .home .top, .top { gap: .75rem; }
+  .btn-small { padding-inline: .75rem; font-size: .9375rem; }
+  .subjects { columns: 1; }
+}
+@media (min-width: 38rem) {
+  .opts { grid-template-columns: 1fr 1fr; }
+  .film { flex-basis: 50%; }
+  .abroad { grid-template-columns: repeat(3, 1fr); }
+  .board > li { grid-template-columns: minmax(11rem, 1fr) 2fr; align-items: center; }
+  .board ul { justify-content: flex-end; gap: .75rem 1.5rem; } .board ul li { min-width: 0; }
+  .board span { width: 1.875rem; height: 2.375rem; font-size: 1rem; }
+  .parents dl { grid-template-columns: 1fr 1fr; gap: 2.25rem 2.5rem; }
+}
+@media (min-width: 60rem) {
+  .top-nav { display: flex; } .top .btn { margin-left: 0; }
+  .foot { grid-template-columns: 1fr auto auto; align-items: center; gap: 2.5rem; }
+  .climb { padding-top: 7rem; }
+  .climb h1 { font-size: clamp(4rem, 7.4vw, 8.75rem); }
+  .intro { flex: 1; display: flex; flex-direction: column; }
+  .climb .lead { margin-top: auto; }
+  .facts { position: static; padding: 0; margin-top: .75rem; background: none; max-width: 27rem; font-size: 1.0625rem; }
+  .intro .act { order: 3; }
+  .climb.at { padding-top: 6rem; justify-content: center; }
+  .climb.at .panels { margin: 0 0 0 auto; width: min(36rem, 50vw); }
+  .ask { padding: 2rem 2.125rem 1.625rem; } .has { padding-inline: 2.125rem; }
+
+  .cinema { display: flex; padding: 0; }
+  .cinema::before { background: linear-gradient(rgb(20 28 80 / .8), rgb(20 28 80 / .66) 55%, rgb(20 28 80 / 0) 85%); }
+  .cinema-text { flex: 1; padding: clamp(4rem, 9vw, 9rem) 1.5rem 2rem var(--side); }
+  .cinema h2 { font-size: clamp(2rem, 3.3vw, 4.5rem); }
+  .reel { flex: none; margin: 0; overflow: visible; }
+  .film { flex: none; width: min(56.25svh, 35.5vw); }
+  .film figcaption { position: absolute; inset: auto 0 0; background: linear-gradient(transparent, rgb(59 19 34 / .85)); padding-top: 2.5rem; }
+
+  .trail { padding-top: 7rem; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; margin-top: -3rem; }
+  .steps li { margin-right: -1px; }
+  .phone { width: min(19rem, 26vw); height: 36rem; }
+  .ridge { margin-top: -6rem; padding: 8rem 2.25rem 4rem; min-height: 21rem; }
+  .steps li:first-child .ridge { padding-left: var(--side); }
+  .steps li:nth-child(2) .ridge { min-height: 28rem; } .steps li:nth-child(3) .ridge { min-height: 35rem; }
+  .ridge h3 { font-size: 3rem; }
+
+  .exams { padding-block: 7.5rem; }
+  .exams-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .exams-head > div { padding-bottom: 3.5rem; }
+  .falcon { flex: none; width: 24rem; margin: -2rem 0 -2.125rem; }
+  .board > li { padding: .875rem 0; }
+
+  .tutors { padding-top: 7.5rem; }
+  .cast { margin-top: 0; }
+  .says { position: absolute; z-index: 1; top: -13rem; right: var(--side); width: 28rem; padding: 0; }
+  .say { padding: 1.75rem 1.875rem 1.875rem; } .say p:first-child { font-size: 1.5rem; }
+  .lineup { margin-top: 1rem; }
+
+  .parents { grid-template-columns: 1fr 1.5fr; gap: 5rem; padding-block: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .world canvas, .tutors, .lineup label, .gl .dawn-in, .gl .dawn.up .dawn-in { transition: none; }
+  .gl .grade.on { animation: none; }
+}
+
+.soon-in { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; text-align: center; }
+.soon-in img { width: 16rem; margin: 0 auto; }
+.soon-in h1 { font-size: clamp(1.875rem, 5vw, 3rem); margin-top: .5rem; }
+.soon-in p { margin-top: 1.125rem; font-size: 1.125rem; }
+.framed-note { max-width: 40rem; margin: 0 auto; padding: 5rem 1.25rem; font-size: 1.25rem; font-weight: 700; text-align: center; }
+
+.s-math{--subject:#1A56B8}
+.s-mongolian{--subject:#B8351F}
+.s-literature{--subject:#A82A66}
+.s-english{--subject:#086A8A}
+.s-physics{--subject:#6232BA}
+.s-chemistry{--subject:#096B53}
+.s-biology{--subject:#1C6E32}
+.s-science{--subject:#1C6E32}
+.s-history{--subject:#874717}
+.s-geography{--subject:#4C6808}
+.s-social{--subject:#9C4F07}
+.s-informatics{--subject:#265A64}
+.s-russian{--subject:#822F9E}
+.s-mongolian-script{--subject:#313DA0}
+.s-civics{--subject:#7A5A00}
+.s-health{--subject:#A82D42}
+.s-design-tech{--subject:#445269}
+.s-art{--subject:#A83A61}
+.s-music{--subject:#8F2581}
+.s-pe{--subject:#8E2B24}
