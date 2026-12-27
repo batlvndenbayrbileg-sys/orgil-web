@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /consent/
+Sitemap: https://orgil-academy.com/sitemap.xml
